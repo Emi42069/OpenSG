@@ -1,0 +1,187 @@
+# Reloaded at the start of each match. Weights are relative, not percentages.
+# Diamonds and golden apples retain their existing match limits.
+average-item-count: 6
+tier2-sword-chance: 20
+tier1:
+  STONE_SWORD:
+    weight: 1
+    amount: 1
+  WOOD_SWORD:
+    weight: 2
+    amount: 1
+  STONE_AXE:
+    weight: 1
+    amount: 1
+  WOOD_AXE:
+    weight: 2
+    amount: 1
+  LEATHER_HELMET:
+    weight: 2
+    amount: 1
+    lore: "&9+1 Armor"
+  LEATHER_CHESTPLATE:
+    weight: 2
+    amount: 1
+    lore: "&9+3 Armor"
+  LEATHER_LEGGINGS:
+    weight: 2
+    amount: 1
+    lore: "&9+2 Armor"
+  LEATHER_BOOTS:
+    weight: 2
+    amount: 1
+    lore: "&9+1 Armor"
+  BOW:
+    weight: 1
+    amount: 1
+  FISHING_ROD:
+    weight: 2
+    amount: 1
+  ARROW:
+    weight: 1
+    amount: 2
+  GOLD_INGOT:
+    weight: 1
+    amount: 1
+  STICK:
+    weight: 2
+    amount: 1
+  FEATHER:
+    weight: 1
+    amount: 1
+  FLINT:
+    weight: 1
+    amount: 1
+  PUMPKIN_PIE:
+    weight: 1
+    amount: 1
+  BAKED_POTATO:
+    weight: 1
+    amount: 1
+  MELON:
+    weight: 1
+    amount: 2
+  APPLE:
+    weight: 1
+    amount: 1
+  COOKIE:
+    weight: 1
+    amount: 2
+  CARROT_ITEM:
+    weight: 1
+    amount: 1
+  RAW_BEEF:
+    weight: 1
+    amount: 1
+  PORK:
+    weight: 1
+    amount: 1
+  BREAD:
+    weight: 1
+    amount: 1
+  RAW_FISH:
+    weight: 1
+    amount: 1
+tier2:
+  STONE_SWORD:
+    weight: 2
+    amount: 1
+  IRON_HELMET:
+    weight: 1
+    amount: 1
+    lore: "&9+2 Armor"
+  IRON_CHESTPLATE:
+    weight: 1
+    amount: 1
+    lore: "&9+6 Armor"
+  IRON_LEGGINGS:
+    weight: 1
+    amount: 1
+    lore: "&9+5 Armor"
+  IRON_BOOTS:
+    weight: 1
+    amount: 1
+    lore: "&9+2 Armor"
+  CHAINMAIL_HELMET:
+    weight: 1
+    amount: 1
+    lore: "&9+2 Armor"
+  CHAINMAIL_CHESTPLATE:
+    weight: 1
+    amount: 1
+    lore: "&9+5 Armor"
+  CHAINMAIL_LEGGINGS:
+    weight: 1
+    amount: 1
+    lore: "&9+4 Armor"
+  CHAINMAIL_BOOTS:
+    weight: 1
+    amount: 1
+    lore: "&9+1 Armor"
+  GOLD_HELMET:
+    weight: 1
+    amount: 1
+    lore: "&9+2 Armor"
+  GOLD_CHESTPLATE:
+    weight: 1
+    amount: 1
+    lore: "&9+5 Armor"
+  GOLD_LEGGINGS:
+    weight: 1
+    amount: 1
+    lore: "&9+3 Armor"
+  GOLD_BOOTS:
+    weight: 1
+    amount: 1
+    lore: "&9+1 Armor"
+  BOW:
+    weight: 1
+    amount: 1
+  ARROW:
+    weight: 1
+    amount: 2
+  STICK:
+    weight: 1
+    amount: 1
+  IRON_INGOT:
+    weight: 1
+    amount: 1
+  DIAMOND:
+    weight: 1
+    amount: 1
+  BOAT:
+    weight: 1
+    amount: 1
+  FLINT_AND_STEEL:
+    weight: 1
+    amount: 1
+  BAKED_POTATO:
+    weight: 1
+    amount: 1
+  APPLE:
+    weight: 1
+    amount: 2
+  PUMPKIN_PIE:
+    weight: 1
+    amount: 2
+  GOLDEN_APPLE:
+    weight: 1
+    amount: 1
+  GOLDEN_CARROT:
+    weight: 1
+    amount: 1
+  BREAD:
+    weight: 1
+    amount: 1
+  COOKED_BEEF:
+    weight: 1
+    amount: 1
+  COOKED_CHICKEN:
+    weight: 1
+    amount: 1
+  GRILLED_PORK:
+    weight: 1
+    amount: 1
+  MUSHROOM_SOUP:
+    weight: 1
+    amount: 1

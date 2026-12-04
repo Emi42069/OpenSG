@@ -1,0 +1,2 @@
+rootProject.name = 'opensg-source'
+include 'arena'

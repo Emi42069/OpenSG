@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    
+    id 'com.gradleup.shadow' version '9.2.2'
+}
+
+group = 'net.survivalgames'
+version = '0.3.0-alpha.61'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url "https://jitpack.io" }
+    maven { url "https://hub.spigotmc.org/nexus/content/repositories/snapshots/" }
+    maven { url "https://repo.viaversion.com" }
+    maven { url "https://repo.codemc.io/repository/maven-releases/" }
+    maven { url "https://repo.codemc.io/repository/maven-snapshots/" }
+    maven { url "https://repo.luckperms.net/repository/everything/" }
+}
+
+dependencies {
+    compileOnly "org.projectlombok:lombok:1.18.42"
+    annotationProcessor "org.projectlombok:lombok:1.18.42"
+    compileOnly "org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT"
+    compileOnly "net.luckperms:api:5.4"
+
+    implementation 'com.github.retrooper:packetevents-spigot:2.7.0'
+    implementation 'org.mariadb.jdbc:mariadb-java-client:2.7.12'
+    implementation 'com.zaxxer:HikariCP:4.0.3'
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
+tasks.build {
+    dependsOn(tasks.shadowJar)
+}
+
+tasks.shadowJar {
+    relocate("com.zaxxer.hikari", "net.survivalgames.opensg.shaded.com.zaxxer.hikari")
+    archiveFileName.set("${project.name}-${project.version}.jar")
+    relocate("io.github.retrooper.packetevents", "net.survivalgames.opensg.shaded.io.github.retrooper.packetevents")
+    relocate("com.github.retrooper.packetevents", "net.survivalgames.opensg.shaded.com.github.retrooper.packetevents")
+}
+
+compileJava {
+    options.encoding = "UTF-8"
+    options.release = 8
+}
+
+sourceSets.main.java.srcDir(rootProject.file('common/src/main/java'))
+tasks.jar { archiveClassifier.set('plain') }

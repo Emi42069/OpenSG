@@ -1,0 +1,84 @@
+name: OpenSG
+main: net.survivalgames.opensg.SGPlugin
+version: 0.3.0-alpha.61
+
+load: POSTWORLD
+depend:
+  - LuckPerms
+softdepend:
+  - ProtocolLib
+  - ProtocolSupport
+  - ViaVersion
+  - ViaBackwards
+  - ViaRewind
+  - Geyser-Spigot
+
+commands:
+  mlg:
+    description: Attempt a post-deathmatch water clutch for five Elo
+  killeffects:
+    description: Select a cosmetic kill effect
+    permission: celestia.donor.killeffects
+  build:
+    description: Toggle voting lobby construction
+    permission: opensg.build
+  fly:
+    description: Toggle donor voting lobby flight
+    permission: celestia.donor.fly
+  sgmaps:
+    description: Discover and list arena worlds
+    usage: /sgmaps scan | list | reload | prune | remove <id>
+  sgedit:
+    description: Edit an arena
+    usage: /sgedit help | <map> | showspawns | clearspawns | undospawn | info | save | ready | exit | cancel
+    permission: opensg.editor
+  sgsetspawn:
+    description: Set exact voting lobby spawn
+    usage: /sgsetspawn
+  sgadmin:
+    description: OpenSG administrative GUI
+    usage: /sgadmin
+  stats:
+    aliases: [sgstats]
+    description: View or reset player stats
+    usage: /stats [player] | /stats reset | /stats addtokens <player> <amount>
+    permission: opensg.stats.view
+
+permissions:
+  celestia.staff.statscredits:
+    default: op
+  celestia.donor.killeffects:
+    default: false
+  opensg.build:
+    default: false
+  celestia.donor.fly:
+    default: false
+  opensg.editor.build:
+    description: Persist arena block edits
+    default: false
+  opensg.editor:
+    description: Arena maintenance tools
+    default: false
+  opensg.admin:
+    description: Manage SG settings and force start
+    default: false
+  opensg.admin.panel:
+    description: Open SG admin panel
+    default: false
+    children:
+      opensg.admin: true
+  opensg.admin.start:
+    description: Force start a match
+    default: false
+  opensg.admin.timers:
+    description: Change game timers and deathmatch settings
+    default: false
+  opensg.admin.maps:
+    description: Manage maps and lobby spawn
+    default: false
+  opensg.stats.view:
+    description: View stats
+    default: true
+  opensg.stats.reset:
+    description: Reset player stats
+    default: false
