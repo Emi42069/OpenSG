@@ -104,3 +104,8 @@ I use `/sgedit` in-game with `opensg.editor`. I open one map at a time while the
    ```
 
 4. I start the server, check the console for startup or database errors, and use the [arena editor](#arena-editor) to prepare my first map.
+
+
+
+
+clanker wrote the readme, as foretold in my previous release.
