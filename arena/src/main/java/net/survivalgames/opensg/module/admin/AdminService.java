@@ -169,51 +169,57 @@ public class AdminService {
         Inventory inv = Bukkit.createInventory(null, title.equals(MAPS) ? 54 : 27, title);
         GameSettings s = this.plugin.getGameService().getGameSettings();
 
-        if (title.equals(MAIN)) {
-            if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
-                inv.setItem(10, item(Material.PAPER, "&fMinimum players: " + s.getMinimumPlayers()));
-            }
-            if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
-                inv.setItem(12, item(Material.PAPER, "&fMaximum players: " + s.getMaximumPlayers()));
-            }
-            if (allowed(p, PermissionNodes.ADMIN_MAPS)) {
-                inv.setItem(14, item(Material.MAP, "&aMaps"));
-            }
-            if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
-                inv.setItem(16, item(Material.WATCH, "&aTimers"));
-                inv.setItem(18, item(Material.DIAMOND_SWORD, "&dDeathmatch settings"));
-            }
-            if (allowed(p, PermissionNodes.ADMIN_START)) {
-                inv.setItem(22, item(Material.EMERALD, "&aForce start"));
-            }
-        } else if (title.equals(MAPS)) {
-            List<SGMap> maps = this.plugin.getMapService().getAllMaps();
-            int page = this.pages.getOrDefault(p.getUniqueId(), 0);
+        switch (title) {
+            case MAIN:
+                if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
+                    inv.setItem(10, item(Material.PAPER, "&fMinimum players: " + s.getMinimumPlayers()));
+                }
+                if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
+                    inv.setItem(12, item(Material.PAPER, "&fMaximum players: " + s.getMaximumPlayers()));
+                }
+                if (allowed(p, PermissionNodes.ADMIN_MAPS)) {
+                    inv.setItem(14, item(Material.MAP, "&aMaps"));
+                }
+                if (allowed(p, PermissionNodes.ADMIN_TIMERS)) {
+                    inv.setItem(16, item(Material.WATCH, "&aTimers"));
+                    inv.setItem(18, item(Material.DIAMOND_SWORD, "&dDeathmatch settings"));
+                }
+                if (allowed(p, PermissionNodes.ADMIN_START)) {
+                    inv.setItem(22, item(Material.EMERALD, "&aForce start"));
+                }
+                break;
+            case MAPS:
+                List<SGMap> maps = this.plugin.getMapService().getAllMaps();
+                int page = this.pages.getOrDefault(p.getUniqueId(), 0);
 
-            for (int i = 0; i < 45 && page * 45 + i < maps.size(); i++) {
-                SGMap m = maps.get(page * 45 + i);
-                String status = this.plugin.getMapService().status(m);
-                inv.setItem(i, item(status.equals("READY") ? Material.EMERALD : Material.REDSTONE, "&f" + m.getId(), "&7" + m.getDisplayName(), "&7Status: " + status, "&7Spawns: " + m.getSpawnPoints().size(), "&7Click to toggle"));
-            }
+                for (int i = 0; i < 45 && page * 45 + i < maps.size(); i++) {
+                    SGMap m = maps.get(page * 45 + i);
+                    String status = this.plugin.getMapService().status(m);
+                    inv.setItem(i, item(status.equals("READY") ? Material.EMERALD : Material.REDSTONE, "&f" + m.getId(), "&7" + m.getDisplayName(), "&7Status: " + status, "&7Spawns: " + m.getSpawnPoints().size(), "&7Click to toggle"));
+                }
 
-            inv.setItem(46, item(Material.COMPASS, "&aScan maps", "&7Discover new arena folders"));
-            inv.setItem(45, item(Material.ARROW, "&fPrevious"));
-            inv.setItem(49, item(Material.MAP, "&fPool size: " + getPoolSize()));
-            inv.setItem(53, item(Material.ARROW, "&fNext"));
-            inv.setItem(48, item(Material.BARRIER, "&cBack"));
-        } else if (title.equals(TIMERS)) {
-            inv.setItem(10, timerItem("Lobby", s.getLobbyLength(), "Voting countdown before teleport.", "10–3600 seconds"));
-            inv.setItem(13, timerItem("Pregame", s.getPreGameLength(), "Countdown at arena spawns before play.", "5–300 seconds"));
-            inv.setItem(16, timerItem("Grace", getGraceSeconds(), "PvP protection after the game starts.", "0–600 seconds"));
-            inv.setItem(22, item(Material.BARRIER, "&cBack"));
-        } else if (title.equals(DM)) {
-            inv.setItem(10, item(Material.SKULL_ITEM, "&dDM Starts At: &f" + getDMPlayers() + " players", "&7First condition reached wins", "&aLeft click +1 | &cRight click -1", "&7Shift: +/-5 players"));
-            inv.setItem(13, item(Material.WATCH, "&dTime Limit: &f" + (getDMTime() / 60) + " minutes", "&7Elapsed since live game begins", "&aLeft click +1m | &cRight click -1m", "&7Shift: +/-5m"));
-            inv.setItem(16, item(Material.REDSTONE, "&dDM Countdown: &f" + getDMCountdown() + " seconds", "&7Before teleport to DM", "&aLeft click +5s | &cRight click -5s", "&7Shift: +/-25s"));
-            inv.setItem(22, item(Material.BARRIER, "&cBack"));
-        } else {
-            inv.setItem(11, item(Material.EMERALD, "&aConfirm"));
-            inv.setItem(15, item(Material.BARRIER, "&cCancel"));
+                inv.setItem(46, item(Material.COMPASS, "&aScan maps", "&7Discover new arena folders"));
+                inv.setItem(45, item(Material.ARROW, "&fPrevious"));
+                inv.setItem(49, item(Material.MAP, "&fPool size: " + getPoolSize()));
+                inv.setItem(53, item(Material.ARROW, "&fNext"));
+                inv.setItem(48, item(Material.BARRIER, "&cBack"));
+                break;
+            case TIMERS:
+                inv.setItem(10, timerItem("Lobby", s.getLobbyLength(), "Voting countdown before teleport.", "10–3600 seconds"));
+                inv.setItem(13, timerItem("Pregame", s.getPreGameLength(), "Countdown at arena spawns before play.", "5–300 seconds"));
+                inv.setItem(16, timerItem("Grace", getGraceSeconds(), "PvP protection after the game starts.", "0–600 seconds"));
+                inv.setItem(22, item(Material.BARRIER, "&cBack"));
+                break;
+            case DM:
+                inv.setItem(10, item(Material.SKULL_ITEM, "&dDM Starts At: &f" + getDMPlayers() + " players", "&7First condition reached wins", "&aLeft click +1 | &cRight click -1", "&7Shift: +/-5 players"));
+                inv.setItem(13, item(Material.WATCH, "&dTime Limit: &f" + (getDMTime() / 60) + " minutes", "&7Elapsed since live game begins", "&aLeft click +1m | &cRight click -1m", "&7Shift: +/-5m"));
+                inv.setItem(16, item(Material.REDSTONE, "&dDM Countdown: &f" + getDMCountdown() + " seconds", "&7Before teleport to DM", "&aLeft click +5s | &cRight click -5s", "&7Shift: +/-25s"));
+                inv.setItem(22, item(Material.BARRIER, "&cBack"));
+                break;
+            default:
+                inv.setItem(11, item(Material.EMERALD, "&aConfirm"));
+                inv.setItem(15, item(Material.BARRIER, "&cCancel"));
+                break;
         }
         p.openInventory(inv);
     }

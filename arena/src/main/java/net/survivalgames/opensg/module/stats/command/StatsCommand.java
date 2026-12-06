@@ -20,11 +20,7 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -200,7 +196,7 @@ public class StatsCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> subs = new ArrayList<>(Arrays.asList("reset"));
+            List<String> subs = new ArrayList<>(Collections.singletonList("reset"));
 
             if (sender.hasPermission(PermissionNodes.STAFF_STATS_CREDITS)) {
                 subs.add("addtokens");

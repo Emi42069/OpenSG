@@ -182,7 +182,7 @@ public class LootService {
     }
 
     private void populate(Inventory inv, String k) {
-        populate(inv, k, this.tiers.getInt(k, 1) == 2, new HashSet<String>());
+        populate(inv, k, this.tiers.getInt(k, 1) == 2, new HashSet<>());
     }
 
     private static String armorSlot(Material material) {

@@ -259,21 +259,19 @@ public class GameService {
         }
 
         this.winnerId = this.playerList.stream().filter(id -> {
-                                                    Player candidate = Bukkit.getPlayer(id);
-                                                    return candidate != null && candidate.isOnline() && !candidate.isDead();
-                                                })
-                                .sorted((a, b) -> {
-                                    int cmp = Integer.compare(this.matchKills.getOrDefault(b, 0), this.matchKills.getOrDefault(a, 0));
+                    Player candidate = Bukkit.getPlayer(id);
+                    return candidate != null && candidate.isOnline() && !candidate.isDead();
+                }).min((a, b) -> {
+                    int cmp = Integer.compare(this.matchKills.getOrDefault(b, 0), this.matchKills.getOrDefault(a, 0));
 
-                                    if (cmp != 0) {
-                                        return cmp;
-                                    }
+                    if (cmp != 0) {
+                        return cmp;
+                    }
 
-                                    Player pa = Bukkit.getPlayer(a), pb = Bukkit.getPlayer(b);
-                                    cmp = Double.compare(pb.getHealth(), pa.getHealth());
-                                    return cmp != 0 ? cmp : a.compareTo(b);
-                                })
-                                .findFirst()
+                    Player pa = Bukkit.getPlayer(a), pb = Bukkit.getPlayer(b);
+                    cmp = Double.compare(pb.getHealth(), pa.getHealth());
+                    return cmp != 0 ? cmp : a.compareTo(b);
+                })
                                 .orElse(null);
         Player winner = this.winnerId == null ? null : Bukkit.getPlayer(this.winnerId);
         this.winnerName = winner == null ? null : DisguiseService.name(winner);
@@ -346,9 +344,7 @@ public class GameService {
         this.plugin.getAdminService().applySettings(this.gameSettings);
         setGameState(GameState.LOBBY);
         this.updaterList.add(new SidebarUpdater());
-        Bukkit.getScheduler().runTaskTimer(this.plugin, () -> {
-            this.updaterList.forEach(updater -> updater.update(this.plugin));
-        }, 20L, 20L);
+        Bukkit.getScheduler().runTaskTimer(this.plugin, () -> this.updaterList.forEach(updater -> updater.update(this.plugin)), 20L, 20L);
     }
 
     public void setGameState(GameState newState) {

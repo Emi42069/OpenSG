@@ -89,7 +89,6 @@ public class TimeService {
                         ticks++;
                         if (!player.isOnline() || ticks > 100) {
                             cancel();
-                            return;
                         }
                     }
                 }.runTaskTimer(plugin, 5L, 5L);
